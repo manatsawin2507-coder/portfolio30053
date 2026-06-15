@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - นายมนัสวิน ถุงทรัพย์</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;600;800&family=Sarabun:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-blue: #0A4D68;
+            --bright-blue: #088395;
+            --light-blue: #EBF4F6;
+            --white: #FFFFFF;
+            --text-dark: #051923;
+            --gray-light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Prompt', 'Sarabun', sans-serif;
+            background-color: #d1e4e8; /* พื้นหลังสเปซด้านนอกกระดาษ */
+            color: var(--text-dark);
+            padding: 40px 20px;
+        }
+
+        /* ตัวครอบหน้ากระดาษทั้งหมด */
+        .portfolio-container {
+            display: flex;
+            flex-direction: column;
+            gap: 50px; /* ระยะห่างระหว่างหน้าเล่ม */
+            align-items: center;
+        }
+
+        /* สไตล์หน้ากระดาษแต่ละหน้า (สัดส่วนแบบ A4) */
+        .portfolio-page {
+            background: var(--white);
+            width: 100%;
+            max-width: 850px;
+            min-height: 1150px; 
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(10, 77, 104, 0.12);
+            padding: 80px 60px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ================= PAGE 1: COVER (หน้าปก) ================= */
+        .cover-page {
+            justify-content: space-between;
+        }
+
+        /* กล่องใส่รูปภาพหน้าปกบิ๊กไซส์แทนที่วงกลมกราฟิกเดิม */
+        .cover-image-container {
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 58%; /* ควบคุมความกว้างของพื้นที่รูปภาพ */
+            height: 70%; /* ควบคุมความสูงของพื้นที่รูปภาพ */
+            border-bottom-left-radius: 350px; /* ทำให้ขอบรูปโค้งมนโค้งเข้าหาตัวหนังสือสวยงาม */
+            overflow: hidden;
+            z-index: 1;
+            background: linear-gradient(135deg, var(--light-blue), #cadbe0);
+        }
+
+        .cover-main-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* ป้องกันไม่ให้รูปเบี้ยว */
+            object-position: center; /* จัดให้จุดกึ่งกลางภาพอยู่ตรงกลางกล่อง */
+        }
+
+        /* เลเยอร์สีจางๆ เคลือบเหนือรูปภาพเพื่อให้ตัวหนังสือ PORTFOLIO อ่านง่ายขึ้น */
+        .cover-image-container::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, rgba(255,255,255,0.4) 0%, rgba(8, 131, 149, 0.15) 100%);
+            z-index: 2;
+        }
+
+        .cover-page::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: -5px;
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(45deg, var(--light-blue) 0%, rgba(8, 131, 149, 0.1) 100%);
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .decor-line {
+            position: absolute;
+            top: 42%;
+            left: 0;
+            width: 35%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--bright-blue), var(--light-blue));
+            border-radius: 0 4px 4px 0;
+            z-index: 3;
+        }
+
+        .header-section, .content-section, .footer-section {
+            position: relative;
+            z-index: 3; /* ดันตัวหนังสือให้ลอยอยู่เหนือรูปภาพ */
+        }
+
+        .portfolio-tag {
+            font-size: 1.1rem;
+            text-transform: uppercase;
+            letter-spacing: 4px;
+            color: var(--bright-blue);
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.8); /* เพิ่มพื้นหลังจางๆ ให้ตัวหนังสือเล็กอ่านง่าย */
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .main-title {
+            font-size: 5rem;
+            font-weight: 800;
+            line-height: 1;
+            color: var(--primary-blue);
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.8); /* เงาหลังฟอนต์เพิ่มมิติ */
+        }
+
+        .main-title span {
+            color: var(--bright-blue);
+            display: block;
+            font-size: 4rem;
+            font-weight: 300;
+            margin-top: 10px;
+        }
+
+        .intro-title {
+            font-size: 1.6rem;
+            color: var(--primary-blue);
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .intro-title::after {
+            content: '';
+            flex-grow: 1;
+            height: 2px;
+            background-color: var(--light-blue);
+        }
+
+        .intro-text {
+            font-size: 1.15rem;
+            line-height: 1.9;
+            color: #444;
+            text-indent: 50px;
+            text-align: justify;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .footer-section {
+            border-left: 6px solid var(--bright-blue);
+            padding-left: 25px;
+        }
+
+        .owner-label {
+            font-size: 0.9rem;
+            color: #777;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .owner-name {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        /* ================= GENERAL PAGE COMPONENTS ================= */
+        .section-title {
+            font-size: 2.2rem;
+            color: var(--primary-blue);
+            border-bottom: 3px solid var(--bright-blue);
+            padding-bottom: 15px;
+            margin-bottom: 40px;
+            font-weight: 800;
+        }
+
+        .section-title span {
+            display: block;
+            font-size: 1.2rem;
+            color: #666;
+            font-weight: 400;
+            margin-top: 5px;
+        }
+
+        /* ระบบ Grid จัดเลย์เอาต์ */
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .grid-3-col {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 20px;
+        }
+
+        /* ส่วนของประวัติย่อแบบมีรูปโปรไฟล์ */
+        .profile-header {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 30px;
+            background: var(--gray-light);
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 5px solid var(--primary-blue);
+        }
+
+        .profile-img-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            overflow: hidden;
+            background: #cadbe0;
+            border: 3px solid var(--white);
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            flex-shrink: 0;
+        }
+
+        .profile-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .profile-quick-info h3 {
+            color: var(--primary-blue);
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+
+        .profile-quick-info p {
+            color: #666;
+            font-size: 1rem;
+        }
+
+        .info-card {
+            background: var(--gray-light);
+            border-radius: 12px;
+            padding: 30px;
+            border-top: 4px solid var(--primary-blue);
+            margin-bottom: 25px; /* เพิ่มระยะห่างด้านล่างการ์ด */
+        }
+
+        .info-card h3 {
+            color: var(--primary-blue);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* ตารางคะแนนเกรด */
+        .grade-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .grade-table th, .grade-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        .grade-table th {
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            font-weight: 600;
+        }
+
+        /* หลอดสกิลความสามารถ (Skill Bars) */
+        .skill-bar-container {
+            margin-bottom: 20px;
+        }
+
+        .skill-label {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.95rem;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .skill-bar {
+            background: #e0e0e0;
+            height: 10px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+
+        .skill-progress {
+            background: linear-gradient(90deg, var(--bright-blue), var(--primary-blue));
+            height: 100%;
+            border-radius: 5px;
+        }
+
+        .tag-container {
+            margin-top: 30px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .skill-tag {
+            background: var(--white);
+            color: var(--bright-blue);
+            border: 1px solid var(--bright-blue);
+            padding: 6px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* การ์ดผลงาน (Project Cards) */
+        .project-card {
+            background: var(--white);
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(8, 131, 149, 0.15);
+        }
+
+        /* ส่วนควบคุมรูปภาพผลงาน */
+        .project-img-box {
+            width: 100%;
+            height: 180px;
+            background: linear-gradient(135deg, #cadbe0, var(--light-blue));
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .project-info {
+            padding: 20px;
+        }
+
+        .project-info h4 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 1.1rem;
+        }
+
+        .project-info p {
+            font-family: 'Sarabun', sans-serif;
+            font-size: 0.9rem;
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 15px;
+            height: 75px; 
+            overflow: hidden;
+        }
+
+        .project-link {
+            color: var(--bright-blue);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-link:hover {
+            text-decoration: underline;
+        }
+
+        /* ================= ส่วนข้อมูลการติดต่อ (Contact Info) ================= */
+        .contact-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            font-family: 'Sarabun', sans-serif;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.05rem;
+            color: #444;
+        }
+
+        .contact-icon {
+            font-size: 1.3rem;
+            background-color: var(--light-blue);
+            color: var(--primary-blue);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .contact-text strong {
+            display: block;
+            font-size: 0.85rem;
+            color: #777;
+            font-family: 'Prompt', sans-serif;
+            font-weight: 600;
+            text-transform: uppercase;
+        }
+
+        /* ระบบยืดหยุ่นตามหน้าจอสมาร์ตโฟน (Responsive) */
+        @media (max-width: 768px) {
+            .grid-2-col, .grid-3-col {
+                grid-template-columns: 1fr;
+            }
+            .portfolio-page {
+                padding: 40px 25px;
+                min-height: auto;
+            }
+            .main-title { font-size: 3.5rem; }
+            .main-title span { font-size: 2.5rem; }
+            .profile-header { flex-direction: column; text-align: center; }
+            .cover-image-container {
+                position: relative;
+                width: 100%;
+                height: 300px;
+                border-radius: 12px;
+                margin-top: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="portfolio-container">
+    
+    <div class="portfolio-page cover-page">
+        <div class="cover-image-container">
+            <img src="1.png" alt="รูปหน้าปก นายมนัสวิน" class="cover-main-img">
+        </div>
+
+        <div class="decor-line"></div>
+        
+        <div class="header-section">
+            <span class="portfolio-tag">Welcome to My Space</span>
+            <h1 class="main-title">PORTFOLIO<span>แฟ้มสะสมผลงาน</span></h1>
+        </div>
+
+        <div class="content-section">
+            <h2 class="intro-title">คำนำ</h2>
+            <p class="intro-text">
+                แฟ้มสะสมผลงาน PORTFOLIO นี้ ข้าพเจ้าจัดทำเพื่อเป็นตัวแทนนำเสนอข้อมูลเกี่ยวกับประวัติส่วนตัว ประวัติการศึกษา ความรู้ ความสามารถ และทักษะ ตลอดจนการพัฒนาการทางด้านต่างๆ ของข้าพเจ้า เพื่อให้ผู้ที่สนใจได้เห็นถึงศักยภาพและความตั้งใจจริงในการทำงานและการเรียนรู้ในอนาคต
+            </p>
+        </div>
+
+        <div class="footer-section">
+            <p class="owner-label">Prepared By</p>
+            <h2 class="owner-name">นายมนัสวิน ถุงทรัพย์</h2>
+        </div>
+    </div>
+
+    <div class="portfolio-page profile-page">
+        <h2 class="section-title">EDUCATION & SKILLS <span>ประวัติการศึกษาและความสามารถ</span></h2>
+        
+        <div class="profile-header">
+            <div class="profile-img-container">
+                <img src="1.png" alt="รูปโปรไฟล์ นายมนัสวิน" class="profile-img">
+            </div>
+            <div class="profile-quick-info">
+                <h3>นายมนัสวิน ถุงทรัพย์</h3>
+                <p>สาขาวิทยาการคอมพิวเตอร์ | นักพัฒนาเว็บและนักออกแบบระบบ</p>
+            </div>
+        </div>
+
+        <div class="grid-2-col">
+            <div>
+                <div class="info-card">
+                    <h3><i>🎓</i> ประวัติการศึกษา & เกรดเฉลี่ย</h3>
+                    <table class="grade-table">
+                        <thead>
+                            <tr>
+                                <th>ระดับการศึกษา</th>
+                                <th>สถานศึกษา / สาขา</th>
+                                <th>GPAX</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>มัธยมศึกษาตอนปลาย</td>
+                                <td>โรงเรียนวิทยาศาสตร์ / สายวิทย์-คณิต</td>
+                                <td>3.85</td>
+                            </tr>
+                            <tr>
+                                <td>ปริญญาตรี (ปัจจุบัน)</td>
+                                <td>มหาวิทยาลัยนวัตกรรม / สาขาวิทยาการคอมพิวเตอร์</td>
+                                <td>3.70</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="info-card" style="border-top-color: var(--bright-blue);">
+                    <h3><i>📞</i> ข้อมูลการติดต่อ (Contact Info)</h3>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-icon">📱</div>
+                            <div class="contact-text">
+                                <strong>Phone</strong>
+                                08X-XXX-XXXX
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">✉️</div>
+                            <div class="contact-text">
+                                <strong>Email</strong>
+                                manaswin.th@email.com
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">🌐</div>
+                            <div class="contact-text">
+                                <strong>GitHub / Website</strong>
+                                github.com/manaswin-th
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-icon">📍</div>
+                            <div class="contact-text">
+                                <strong>Address</strong>
+                                กรุงเทพมหานคร, ประเทศไทย
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="info-card">
+                    <h3><i>⚡</i> ความสามารถและทักษะ (Skills)</h3>
+                    
+                    <div class="skill-bar-container">
+                        <div class="skill-label"><span>Hard Skills (Coding & Design)</span><span>90%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 90%;"></div></div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="skill-label"><span>English Communication</span><span>80%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 80%;"></div></div>
+                    </div>
+
+                    <div class="skill-bar-container">
+                        <div class="skill-label"><span>Problem Solving & Logic</span><span>85%</span></div>
+                        <div class="skill-bar"><div class="skill-progress" style="width: 85%;"></div></div>
+                    </div>
+                    
+                    <div class="tag-container">
+                        <span class="skill-tag">HTML/CSS</span>
+                        <span class="skill-tag">JavaScript</span>
+                        <span class="skill-tag">UI/UX Design</span>
+                        <span class="skill-tag">Teamwork</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="portfolio-page projects-page">
+        <h2 class="section-title">PROJECTS <span>ผลงานที่โดดเด่น</span></h2>
+        
+        <div class="grid-3-col">
+            <div class="project-card">
+                <div class="project-img-box">
+                    <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?w=500" alt="Web Dev Project" class="project-img">
+                </div>
+                <div class="project-info">
+                    <h4>Web Application Development</h4>
+                    <p>ระบบจัดการข้อมูลและฟอร์มออนไลน์อัจฉริยะ พัฒนาด้วยเทคโนโลยีเว็บสมัยใหม่</p>
+                    <a href="#" class="project-link">ดูผลงานเพิ่มเติม →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-box">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=500" alt="Dashboard Project" class="project-img">
+                </div>
+                <div class="project-info">
+                    <h4>UI/UX Dashboard Design</h4>
+                    <p>ออกแบบระบบหน้าบ้าน (Dashboard) คุมโทนสีฟ้า-ขาว เน้นการใช้งานที่ง่ายและตอบโจทย์ผู้ใช้</p>
+                    <a href="#" class="project-link">ดูผลงานเพิ่มเติม →</a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                <div class="project-img-box">
+                    <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=500" alt="Data Project" class="project-img">
+                </div>
+                <div class="project-info">
+                    <h4>Data Analysis Project</h4>
+                    <p>โปรเจกต์วิเคราะห์และประมวลผลข้อมูลสถิติเพื่อนำมาประยุกต์ใช้ในการพัฒนาองค์กร</p>
+                    <a href="#" class="project-link">ดูผลงานเพิ่มเติม →</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>
